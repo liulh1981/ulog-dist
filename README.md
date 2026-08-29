@@ -38,11 +38,14 @@ chmod +x ulog_linux_amd64
 
 ## Docker 运行
 
-镜像同时发布在 **Docker Hub `liulh1981/ulog`**（或按版本从 Releases 构建）：
+镜像暂未发布到公共镜像仓库，可基于 Releases 二进制或源码自行构建：
 
 ```bash
-docker pull liulh1981/ulog:latest
-docker run --rm -p 8080:8080 liulh1981/ulog --version
+# 方式一：基于源码构建（需访问私有源码仓库）
+docker build -t ulog:0.1.0 -f deploy/Dockerfile .
+
+# 方式二：下载二进制后直接运行
+docker run --rm -v "$PWD/ulog_linux_amd64:/usr/local/bin/ulog" alpine:3.20 ulog --version
 ```
 
 多节点汇聚示例（center + agent）参见源码仓库 `deploy/docker-compose.yaml`。
